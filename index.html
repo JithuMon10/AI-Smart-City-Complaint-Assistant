@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI Smart City Complaint Assistant - Report civic issues digitally and track their resolution with AI-powered assistance">
+    <meta name="description"
+        content="AI Smart City Complaint Assistant - Report civic issues digitally and track their resolution with AI-powered assistance">
     <title>CityPulse AI | Smart City Complaint Assistant</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- GSAP for Magic Bento & Split Text -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
+
 <body>
     <!-- Animated Background -->
     <div class="bg-gradient">
@@ -25,12 +32,13 @@
             <a href="#" class="logo">
                 <div class="logo-icon">
                     <svg viewBox="0 0 40 40" fill="none">
-                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
-                        <path d="M12 20L18 26L28 14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2" />
+                        <path d="M12 20L18 26L28 14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
                         <defs>
                             <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#00d4ff"/>
-                                <stop offset="100%" stop-color="#00ffc8"/>
+                                <stop offset="0%" stop-color="#00d4ff" />
+                                <stop offset="100%" stop-color="#00ffc8" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -38,13 +46,12 @@
                 <span>CityPulse<span class="logo-ai">AI</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#report">Report Issue</a></li>
-                <li><a href="#track">Track Status</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report.html">Report Issue</a></li>
+                <li><a href="track.html">Track Status</a></li>
                 <li><a href="#categories">Categories</a></li>
                 <li><a href="#how-it-works">How it Works</a></li>
             </ul>
-            <button class="nav-cta">Get Started</button>
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <span></span>
                 <span></span>
@@ -56,11 +63,11 @@
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <ul class="mobile-nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#report">Report Issue</a></li>
-            <li><a href="#track">Track Status</a></li>
-            <li><a href="#categories">Categories</a></li>
-            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Issue</a></li>
+            <li><a href="track.html">Track Status</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#how-it-works">How it Works</a></li>
         </ul>
     </div>
 
@@ -71,22 +78,26 @@
                 <span class="badge-dot"></span>
                 AI-Powered Smart City Solutions
             </div>
-            <h1 class="hero-title animate-fade-in-up">
-                Report City Issues<br>
-                <span class="gradient-text">Instantly & Intelligently</span>
+            <h1 class="hero-title">
+                <span class="split-text-anim">Report City Issues</span>
+                <span class="gradient-text split-text-anim" style="pointer-events: none;">Instantly</span>
             </h1>
             <p class="hero-subtitle animate-fade-in-up delay-1">
-                Empowering citizens to build cleaner, safer, and smarter cities. 
+                Empowering citizens to build cleaner, safer, and smarter cities.
                 Our AI categorizes your complaints and ensures faster resolution.
             </p>
             <div class="hero-cta animate-fade-in-up delay-2">
-                <a href="#report" class="btn btn-primary">
-                    <span>Report an Issue</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
+                <a href="report.html" class="star-border-container star-border-cyan" style="padding: 1px 0;">
+                    <div class="border-gradient-bottom" style="animation-duration: 5s;"></div>
+                    <div class="border-gradient-top" style="animation-duration: 5s;"></div>
+                    <span class="inner-content">
+                        <span>Report an Issue</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </span>
                 </a>
-                <a href="#track" class="btn btn-secondary">
+                <a href="track.html" class="btn btn-secondary">
                     Track My Complaint
                 </a>
             </div>
@@ -111,8 +122,8 @@
             <div class="floating-card card-1">
                 <div class="card-icon green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
                 </div>
                 <div class="card-text">
@@ -123,8 +134,8 @@
             <div class="floating-card card-2">
                 <div class="card-icon blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
                     </svg>
                 </div>
                 <div class="card-text">
@@ -135,8 +146,8 @@
             <div class="floating-card card-3">
                 <div class="card-icon orange">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
                 </div>
                 <div class="card-text">
@@ -158,7 +169,8 @@
                         <div class="ai-chat">
                             <div class="chat-bubble ai">
                                 <span class="ai-avatar">🤖</span>
-                                <p>I detected a <strong>pothole</strong> in your image. Category: <em>Road Damage</em>. Would you like me to file this complaint?</p>
+                                <p>I detected a <strong>pothole</strong> in your image. Category: <em>Road Damage</em>.
+                                    Would you like me to file this complaint?</p>
                             </div>
                             <div class="chat-bubble user">
                                 <p>Yes, please submit it!</p>
@@ -179,526 +191,128 @@
         <div class="section-container">
             <div class="section-header">
                 <span class="section-tag">Categories</span>
-                <h2 class="section-title">What Can You Report?</h2>
-                <p class="section-subtitle">Select a category to quickly file your complaint. Our AI will help classify and prioritize your issue.</p>
+                <h2 class="section-title split-text-anim">What Can You Report?</h2>
+                <p class="section-subtitle">Select a category to quickly file your complaint. Our AI will help classify
+                    and prioritize your issue.</p>
             </div>
-            <div class="categories-grid">
-                <div class="category-card" data-category="garbage">
-                    <div class="category-icon-wrapper green">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <polyline points="3 6 5 6 21 6"/>
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                            <line x1="10" y1="11" x2="10" y2="17"/>
-                            <line x1="14" y1="11" x2="14" y2="17"/>
-                        </svg>
-                    </div>
-                    <h3>Garbage & Waste</h3>
-                    <p>Report overflowing bins, illegal dumping, or missed collections</p>
-                    <div class="category-stats">
-                        <span>🔥 2,341 reports this month</span>
-                    </div>
-                </div>
-                <div class="category-card" data-category="roads">
-                    <div class="category-icon-wrapper orange">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5"/>
-                            <path d="M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3>Road Damage</h3>
-                    <p>Potholes, cracks, broken pavements, or dangerous road conditions</p>
-                    <div class="category-stats">
-                        <span>⚡ High Priority</span>
-                    </div>
-                </div>
-                <div class="category-card" data-category="water">
-                    <div class="category-icon-wrapper blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                        </svg>
-                    </div>
-                    <h3>Water Supply</h3>
-                    <p>Leakages, contamination, low pressure, or supply disruptions</p>
-                    <div class="category-stats">
-                        <span>💧 847 active cases</span>
-                    </div>
-                </div>
-                <div class="category-card" data-category="lights">
-                    <div class="category-icon-wrapper yellow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M9 18h6"/>
-                            <path d="M10 22h4"/>
-                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
-                        </svg>
-                    </div>
-                    <h3>Street Lights</h3>
-                    <p>Broken, flickering, or non-functional street lighting</p>
-                    <div class="category-stats">
-                        <span>🌙 Night safety priority</span>
-                    </div>
-                </div>
-                <div class="category-card" data-category="traffic">
-                    <div class="category-icon-wrapper red">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="6" y="1" width="12" height="22" rx="2" ry="2"/>
-                            <circle cx="12" cy="6" r="2"/>
-                            <circle cx="12" cy="12" r="2"/>
-                            <circle cx="12" cy="18" r="2"/>
-                        </svg>
-                    </div>
-                    <h3>Traffic & Signals</h3>
-                    <p>Malfunctioning signals, missing signs, or traffic hazards</p>
-                    <div class="category-stats">
-                        <span>🚦 Critical infrastructure</span>
-                    </div>
-                </div>
-                <div class="category-card" data-category="safety">
-                    <div class="category-icon-wrapper purple">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                    </div>
-                    <h3>Public Safety</h3>
-                    <p>Vandalism, unsafe structures, or security concerns</p>
-                    <div class="category-stats">
-                        <span>🛡️ 24/7 monitoring</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Report Section -->
-    <section class="report-section" id="report">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="section-tag">Report</span>
-                <h2 class="section-title">File a New Complaint</h2>
-                <p class="section-subtitle">Our AI assistant will analyze your report and ensure it reaches the right department.</p>
-            </div>
-            <div class="report-container">
-                <div class="report-form-wrapper">
-                    <form class="report-form" id="complaintForm">
-                        <div class="form-progress">
-                            <div class="progress-step active" data-step="1">
-                                <span class="step-number">1</span>
-                                <span class="step-label">Details</span>
-                            </div>
-                            <div class="progress-line"></div>
-                            <div class="progress-step" data-step="2">
-                                <span class="step-number">2</span>
-                                <span class="step-label">Location</span>
-                            </div>
-                            <div class="progress-line"></div>
-                            <div class="progress-step" data-step="3">
-                                <span class="step-number">3</span>
-                                <span class="step-label">Evidence</span>
-                            </div>
-                            <div class="progress-line"></div>
-                            <div class="progress-step" data-step="4">
-                                <span class="step-number">4</span>
-                                <span class="step-label">Review</span>
-                            </div>
+            <div class="categories-grid bento-section" id="bentoGrid">
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="garbage"
+                    data-glow-color="16, 185, 129">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Garbage & Waste</div>
+                        <div class="category-icon-wrapper green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
                         </div>
-
-                        <!-- Step 1: Details -->
-                        <div class="form-step active" id="step1">
-                            <div class="form-group">
-                                <label for="category">Issue Category</label>
-                                <div class="category-select">
-                                    <button type="button" class="cat-btn" data-value="garbage">🗑️ Garbage</button>
-                                    <button type="button" class="cat-btn" data-value="roads">🚧 Roads</button>
-                                    <button type="button" class="cat-btn" data-value="water">💧 Water</button>
-                                    <button type="button" class="cat-btn" data-value="lights">💡 Lights</button>
-                                    <button type="button" class="cat-btn" data-value="traffic">🚦 Traffic</button>
-                                    <button type="button" class="cat-btn" data-value="safety">🛡️ Safety</button>
-                                </div>
-                                <input type="hidden" id="category" name="category">
-                            </div>
-                            <div class="form-group">
-                                <label for="title">Issue Title</label>
-                                <input type="text" id="title" name="title" placeholder="Brief description of the issue" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="description">Detailed Description</label>
-                                <textarea id="description" name="description" rows="4" placeholder="Provide more details about the problem..." required></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label>Urgency Level</label>
-                                <div class="urgency-select">
-                                    <label class="urgency-option">
-                                        <input type="radio" name="urgency" value="low">
-                                        <span class="urgency-badge low">Low</span>
-                                    </label>
-                                    <label class="urgency-option">
-                                        <input type="radio" name="urgency" value="medium" checked>
-                                        <span class="urgency-badge medium">Medium</span>
-                                    </label>
-                                    <label class="urgency-option">
-                                        <input type="radio" name="urgency" value="high">
-                                        <span class="urgency-badge high">High</span>
-                                    </label>
-                                    <label class="urgency-option">
-                                        <input type="radio" name="urgency" value="critical">
-                                        <span class="urgency-badge critical">Critical</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-primary form-next" data-next="2">
-                                Continue
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <!-- Step 2: Location -->
-                        <div class="form-step" id="step2">
-                            <div class="form-group">
-                                <label for="address">Street Address</label>
-                                <input type="text" id="address" name="address" placeholder="Enter the location of the issue" required>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="landmark">Nearby Landmark</label>
-                                    <input type="text" id="landmark" name="landmark" placeholder="Near Metro Station, etc.">
-                                </div>
-                                <div class="form-group">
-                                    <label for="pincode">PIN Code</label>
-                                    <input type="text" id="pincode" name="pincode" placeholder="6-digit PIN" maxlength="6">
-                                </div>
-                            </div>
-                            <div class="map-placeholder">
-                                <div class="map-container">
-                                    <div class="map-grid">
-                                        <div class="map-marker">
-                                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 13 8 13s8-7.75 8-13c0-4.42-3.58-8-8-8zm0 11c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <p class="map-hint">📍 Click on map to set exact location</p>
-                                </div>
-                            </div>
-                            <div class="form-buttons">
-                                <button type="button" class="btn btn-secondary form-prev" data-prev="1">Back</button>
-                                <button type="button" class="btn btn-primary form-next" data-next="3">
-                                    Continue
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Step 3: Evidence -->
-                        <div class="form-step" id="step3">
-                            <div class="form-group">
-                                <label>Upload Images</label>
-                                <div class="upload-zone" id="uploadZone">
-                                    <input type="file" id="imageUpload" accept="image/*" multiple hidden>
-                                    <div class="upload-content">
-                                        <div class="upload-icon">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                                <polyline points="17 8 12 3 7 8"/>
-                                                <line x1="12" y1="3" x2="12" y2="15"/>
-                                            </svg>
-                                        </div>
-                                        <p class="upload-text">Drag & drop images here</p>
-                                        <p class="upload-hint">or click to browse (max 5 images)</p>
-                                    </div>
-                                </div>
-                                <div class="image-preview" id="imagePreview"></div>
-                            </div>
-                            <div class="ai-analysis-box">
-                                <div class="ai-header">
-                                    <span class="ai-icon">🤖</span>
-                                    <span class="ai-title">AI Image Analysis</span>
-                                    <span class="ai-status">Ready</span>
-                                </div>
-                                <div class="ai-content">
-                                    <p>Upload an image and our AI will automatically:</p>
-                                    <ul>
-                                        <li>✓ Identify the type of issue</li>
-                                        <li>✓ Assess severity level</li>
-                                        <li>✓ Suggest appropriate category</li>
-                                        <li>✓ Extract location metadata</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="form-buttons">
-                                <button type="button" class="btn btn-secondary form-prev" data-prev="2">Back</button>
-                                <button type="button" class="btn btn-primary form-next" data-next="4">
-                                    Continue
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Step 4: Review -->
-                        <div class="form-step" id="step4">
-                            <div class="review-card">
-                                <h3>Review Your Complaint</h3>
-                                <div class="review-details">
-                                    <div class="review-item">
-                                        <span class="review-label">Category</span>
-                                        <span class="review-value" id="reviewCategory">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <span class="review-label">Title</span>
-                                        <span class="review-value" id="reviewTitle">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <span class="review-label">Description</span>
-                                        <span class="review-value" id="reviewDescription">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <span class="review-label">Location</span>
-                                        <span class="review-value" id="reviewLocation">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <span class="review-label">Urgency</span>
-                                        <span class="review-value" id="reviewUrgency">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <span class="review-label">Images</span>
-                                        <span class="review-value" id="reviewImages">No images</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="consent" required>
-                                    <span>I confirm that the information provided is accurate and consent to the processing of this complaint.</span>
-                                </label>
-                            </div>
-                            <div class="form-buttons">
-                                <button type="button" class="btn btn-secondary form-prev" data-prev="3">Back</button>
-                                <button type="submit" class="btn btn-primary btn-submit">
-                                    <span>Submit Complaint</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M22 2L11 13"/>
-                                        <path d="M22 2L15 22l-4-9-9-4z"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="report-sidebar">
-                    <div class="sidebar-card tips-card">
-                        <h4>💡 Quick Tips</h4>
-                        <ul>
-                            <li>Take clear photos during daylight</li>
-                            <li>Include nearby landmarks</li>
-                            <li>Be specific in your description</li>
-                            <li>Report one issue at a time</li>
-                        </ul>
                     </div>
-                    <div class="sidebar-card ai-card">
-                        <h4>🤖 AI Assistance</h4>
-                        <p>Our AI processes your complaint to:</p>
-                        <div class="ai-features">
-                            <div class="ai-feature">
-                                <span class="feature-icon">🎯</span>
-                                <span>Route to right department</span>
-                            </div>
-                            <div class="ai-feature">
-                                <span class="feature-icon">⚡</span>
-                                <span>Priority scoring</span>
-                            </div>
-                            <div class="ai-feature">
-                                <span class="feature-icon">🔍</span>
-                                <span>Duplicate detection</span>
-                            </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Garbage & Waste</h3>
+                        <p class="magic-bento-card__description">Report overflowing bins, illegal dumping, or missed
+                            collections</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="roads"
+                    data-glow-color="245, 158, 11">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Road Damage</div>
+                        <div class="category-icon-wrapper orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                            </svg>
                         </div>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Road Damage</h3>
+                        <p class="magic-bento-card__description">Potholes, cracks, broken pavements, or dangerous road
+                            conditions</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="water"
+                    data-glow-color="0, 212, 255">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Water Supply</div>
+                        <div class="category-icon-wrapper blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Water Supply</h3>
+                        <p class="magic-bento-card__description">Leakages, contamination, low pressure, or supply
+                            disruptions</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="lights"
+                    data-glow-color="255, 230, 0">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Street Lights</div>
+                        <div class="category-icon-wrapper yellow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Street Lights</h3>
+                        <p class="magic-bento-card__description">Broken, flickering, or non-functional street lighting
+                        </p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="traffic"
+                    data-glow-color="239, 68, 68">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Traffic & Signals</div>
+                        <div class="category-icon-wrapper red">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="6" y="1" width="12" height="22" rx="2" ry="2" />
+                                <circle cx="12" cy="6" r="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Traffic & Signals</h3>
+                        <p class="magic-bento-card__description">Malfunctioning signals, missing signs, or traffic
+                            hazards</p>
+                    </div>
+                </div>
+                <div class="magic-bento-card magic-bento-card--border-glow" data-category="safety"
+                    data-glow-color="139, 92, 246">
+                    <div class="magic-bento-card__header">
+                        <div class="magic-bento-card__label">Public Safety</div>
+                        <div class="category-icon-wrapper purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="magic-bento-card__content">
+                        <h3 class="magic-bento-card__title">Public Safety</h3>
+                        <p class="magic-bento-card__description">Vandalism, unsafe structures, or security concerns</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Track Section -->
-    <section class="track-section" id="track">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="section-tag">Track</span>
-                <h2 class="section-title">Track Your Complaints</h2>
-                <p class="section-subtitle">Enter your complaint ID or phone number to check the status of your reported issues.</p>
-            </div>
-            <div class="track-container">
-                <div class="track-search">
-                    <div class="search-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="M21 21l-4.35-4.35"/>
-                        </svg>
-                        <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g., CMP-15847)">
-                        <button class="search-btn" id="trackBtn">Track</button>
-                    </div>
-                </div>
-                
-                <div class="track-results" id="trackResults">
-                    <!-- Demo complaints -->
-                    <div class="complaint-card">
-                        <div class="complaint-header">
-                            <div class="complaint-id">
-                                <span class="id-badge">#CMP-15847</span>
-                                <span class="status-badge resolved">Resolved</span>
-                            </div>
-                            <span class="complaint-date">Jan 25, 2026</span>
-                        </div>
-                        <div class="complaint-body">
-                            <h4>Pothole on Main Street</h4>
-                            <p>Large pothole near the intersection causing traffic issues</p>
-                            <div class="complaint-meta">
-                                <span>📍 Main Street, Sector 12</span>
-                                <span>🏷️ Road Damage</span>
-                            </div>
-                        </div>
-                        <div class="complaint-timeline">
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Complaint Filed</span>
-                                    <span class="timeline-date">Jan 22, 10:30 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Assigned to PWD</span>
-                                    <span class="timeline-date">Jan 22, 11:45 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Work In Progress</span>
-                                    <span class="timeline-date">Jan 24, 09:00 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Issue Resolved</span>
-                                    <span class="timeline-date">Jan 25, 04:30 PM</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="complaint-card">
-                        <div class="complaint-header">
-                            <div class="complaint-id">
-                                <span class="id-badge">#CMP-15832</span>
-                                <span class="status-badge in-progress">In Progress</span>
-                            </div>
-                            <span class="complaint-date">Jan 26, 2026</span>
-                        </div>
-                        <div class="complaint-body">
-                            <h4>Street Light Not Working</h4>
-                            <p>The street light near park entrance has been off for a week</p>
-                            <div class="complaint-meta">
-                                <span>📍 Central Park, Gate 3</span>
-                                <span>🏷️ Street Lights</span>
-                            </div>
-                        </div>
-                        <div class="complaint-timeline">
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Complaint Filed</span>
-                                    <span class="timeline-date">Jan 20, 06:15 PM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Assigned to Electricity Dept</span>
-                                    <span class="timeline-date">Jan 21, 09:00 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item active">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Work In Progress</span>
-                                    <span class="timeline-date">Jan 26, 10:00 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item pending">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Pending Resolution</span>
-                                    <span class="timeline-date">Expected: Jan 28</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- The Report and Track sections have been moved to report.html and track.html -->
 
-                    <div class="complaint-card">
-                        <div class="complaint-header">
-                            <div class="complaint-id">
-                                <span class="id-badge">#CMP-15850</span>
-                                <span class="status-badge pending">Pending</span>
-                            </div>
-                            <span class="complaint-date">Jan 27, 2026</span>
-                        </div>
-                        <div class="complaint-body">
-                            <h4>Garbage Not Collected</h4>
-                            <p>Regular garbage collection missed for 3 days in our area</p>
-                            <div class="complaint-meta">
-                                <span>📍 Sunrise Colony, Block B</span>
-                                <span>🏷️ Garbage & Waste</span>
-                            </div>
-                        </div>
-                        <div class="complaint-timeline">
-                            <div class="timeline-item completed">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Complaint Filed</span>
-                                    <span class="timeline-date">Jan 27, 08:30 AM</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item active">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Under Review</span>
-                                    <span class="timeline-date">Assigned to Sanitation</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item pending">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Work In Progress</span>
-                                    <span class="timeline-date">-</span>
-                                </div>
-                            </div>
-                            <div class="timeline-item pending">
-                                <div class="timeline-dot"></div>
-                                <div class="timeline-content">
-                                    <span class="timeline-title">Resolution</span>
-                                    <span class="timeline-date">-</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+
 
     <!-- How It Works Section -->
     <section class="how-it-works" id="how-it-works">
         <div class="section-container">
             <div class="section-header">
                 <span class="section-tag">Process</span>
-                <h2 class="section-title">How It Works</h2>
-                <p class="section-subtitle">Our AI-powered system ensures your complaints are handled efficiently and transparently.</p>
+                <h2 class="section-title split-text-anim">How It Works</h2>
+                <p class="section-subtitle">Our AI-powered system ensures your complaints are handled efficiently and
+                    transparently.</p>
             </div>
             <div class="process-timeline">
                 <div class="process-step">
@@ -706,23 +320,24 @@
                         <div class="step-number">01</div>
                         <div class="step-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
                         </div>
                     </div>
                     <div class="step-content">
                         <h3>Report Issue</h3>
-                        <p>Describe your complaint, upload photos, and provide location details through our easy-to-use form.</p>
+                        <p>Describe your complaint, upload photos, and provide location details through our easy-to-use
+                            form.</p>
                     </div>
                 </div>
                 <div class="process-connector">
                     <svg viewBox="0 0 100 20">
-                        <path d="M0 10 H100" stroke="url(#connectorGrad)" stroke-width="2" stroke-dasharray="8 4"/>
+                        <path d="M0 10 H100" stroke="url(#connectorGrad)" stroke-width="2" stroke-dasharray="8 4" />
                         <defs>
                             <linearGradient id="connectorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#00d4ff"/>
-                                <stop offset="100%" stop-color="#00ffc8"/>
+                                <stop offset="0%" stop-color="#00d4ff" />
+                                <stop offset="100%" stop-color="#00ffc8" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -732,24 +347,25 @@
                         <div class="step-number">02</div>
                         <div class="step-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 2a10 10 0 1 0 10 10"/>
-                                <path d="M12 8v4l3 3"/>
-                                <circle cx="20" cy="4" r="2"/>
+                                <path d="M12 2a10 10 0 1 0 10 10" />
+                                <path d="M12 8v4l3 3" />
+                                <circle cx="20" cy="4" r="2" />
                             </svg>
                         </div>
                     </div>
                     <div class="step-content">
                         <h3>AI Analysis</h3>
-                        <p>Our AI categorizes the issue, detects duplicates, assigns priority, and routes to the right department.</p>
+                        <p>Our AI categorizes the issue, detects duplicates, assigns priority, and routes to the right
+                            department.</p>
                     </div>
                 </div>
                 <div class="process-connector">
                     <svg viewBox="0 0 100 20">
-                        <path d="M0 10 H100" stroke="url(#connectorGrad2)" stroke-width="2" stroke-dasharray="8 4"/>
+                        <path d="M0 10 H100" stroke="url(#connectorGrad2)" stroke-width="2" stroke-dasharray="8 4" />
                         <defs>
                             <linearGradient id="connectorGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#00ffc8"/>
-                                <stop offset="100%" stop-color="#8b5cf6"/>
+                                <stop offset="0%" stop-color="#00ffc8" />
+                                <stop offset="100%" stop-color="#8b5cf6" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -759,42 +375,16 @@
                         <div class="step-number">03</div>
                         <div class="step-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                <circle cx="9" cy="7" r="4"/>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                             </svg>
                         </div>
                     </div>
                     <div class="step-content">
                         <h3>Department Action</h3>
                         <p>The concerned city department receives your complaint and begins work on resolution.</p>
-                    </div>
-                </div>
-                <div class="process-connector">
-                    <svg viewBox="0 0 100 20">
-                        <path d="M0 10 H100" stroke="url(#connectorGrad3)" stroke-width="2" stroke-dasharray="8 4"/>
-                        <defs>
-                            <linearGradient id="connectorGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#8b5cf6"/>
-                                <stop offset="100%" stop-color="#ff6b35"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <div class="process-step">
-                    <div class="step-visual">
-                        <div class="step-number">04</div>
-                        <div class="step-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22 4 12 14.01 9 11.01"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="step-content">
-                        <h3>Resolution & Feedback</h3>
-                        <p>Get notified when your issue is resolved. Rate the service to help improve city operations.</p>
                     </div>
                 </div>
             </div>
@@ -808,7 +398,7 @@
                 <div class="stat-card">
                     <div class="stat-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
                         </svg>
                     </div>
                     <div class="stat-info">
@@ -819,8 +409,8 @@
                 <div class="stat-card">
                     <div class="stat-icon green">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <polyline points="22 4 12 14.01 9 11.01"/>
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
                         </svg>
                     </div>
                     <div class="stat-info">
@@ -831,8 +421,8 @@
                 <div class="stat-card">
                     <div class="stat-icon orange">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
                         </svg>
                     </div>
                     <div class="stat-info">
@@ -843,7 +433,8 @@
                 <div class="stat-card">
                     <div class="stat-icon purple">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                         </svg>
                     </div>
                     <div class="stat-info">
@@ -860,8 +451,8 @@
         <div class="modal-content">
             <div class="modal-icon success">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
             </div>
             <h3>Complaint Submitted Successfully!</h3>
@@ -883,19 +474,21 @@
                     <a href="#" class="logo">
                         <div class="logo-icon">
                             <svg viewBox="0 0 40 40" fill="none">
-                                <circle cx="20" cy="20" r="18" stroke="url(#footerLogoGrad)" stroke-width="2"/>
-                                <path d="M12 20L18 26L28 14" stroke="url(#footerLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="20" cy="20" r="18" stroke="url(#footerLogoGrad)" stroke-width="2" />
+                                <path d="M12 20L18 26L28 14" stroke="url(#footerLogoGrad)" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
                                 <defs>
                                     <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#00d4ff"/>
-                                        <stop offset="100%" stop-color="#00ffc8"/>
+                                        <stop offset="0%" stop-color="#00d4ff" />
+                                        <stop offset="100%" stop-color="#00ffc8" />
                                     </linearGradient>
                                 </defs>
                             </svg>
                         </div>
                         <span>CityPulse<span class="logo-ai">AI</span></span>
                     </a>
-                    <p>Empowering citizens to build smarter, cleaner, and safer cities through AI-powered civic engagement.</p>
+                    <p>Empowering citizens to build smarter, cleaner, and safer cities through AI-powered civic
+                        engagement.</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-col">
@@ -932,19 +525,20 @@
                 <div class="footer-social">
                     <a href="#" aria-label="Twitter">
                         <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
                         </svg>
                     </a>
                     <a href="#" aria-label="Facebook">
                         <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                         </svg>
                     </a>
                     <a href="#" aria-label="Instagram">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                         </svg>
                     </a>
                 </div>
@@ -954,4 +548,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

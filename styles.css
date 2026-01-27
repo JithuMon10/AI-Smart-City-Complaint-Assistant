@@ -9,26 +9,26 @@
     --bg-primary: #060010;
     --bg-secondary: #0a0a1a;
     --bg-tertiary: #12121f;
-    
+
     --text-primary: #ffffff;
     --text-secondary: rgba(255, 255, 255, 0.7);
     --text-muted: rgba(255, 255, 255, 0.5);
-    
+
     --accent-blue: #00d4ff;
     --accent-teal: #00ffc8;
     --accent-purple: #8b5cf6;
     --accent-orange: #ff6b35;
     --accent-pink: #ff49db;
-    
+
     --status-green: #10b981;
     --status-yellow: #f59e0b;
     --status-red: #ef4444;
-    
+
     /* Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    
+
     /* Spacing */
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;
@@ -37,25 +37,27 @@
     --spacing-xl: 2rem;
     --spacing-2xl: 3rem;
     --spacing-3xl: 4rem;
-    
+
     /* Border Radius */
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 24px;
     --radius-full: 9999px;
-    
+
     /* Transitions */
     --transition-fast: 0.15s ease;
     --transition-base: 0.3s ease;
     --transition-slow: 0.5s ease;
-    
+
     /* Font */
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -148,15 +150,20 @@ img {
 }
 
 @keyframes blobFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translate(0, 0) scale(1);
     }
+
     25% {
         transform: translate(50px, -50px) scale(1.1);
     }
+
     50% {
         transform: translate(-30px, 30px) scale(0.95);
     }
+
     75% {
         transform: translate(-60px, -20px) scale(1.05);
     }
@@ -168,7 +175,7 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: 
+    background-image:
         radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
         radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
 }
@@ -324,7 +331,7 @@ img {
 
 .hero-content {
     flex: 1;
-    max-width: 650px;
+    max-width: 900px;
 }
 
 .hero-badge {
@@ -349,16 +356,33 @@ img {
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.2); }
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
 }
 
 .hero-title {
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: var(--spacing-lg);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
     letter-spacing: -0.02em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.3em;
+}
+
+.split-text-anim {
+    white-space: nowrap;
+    display: inline-block;
 }
 
 .gradient-text {
@@ -371,8 +395,15 @@ img {
 }
 
 @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 .hero-subtitle {
@@ -425,6 +456,454 @@ img {
 .btn-secondary:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   Star Border Effect (ReactBits.dev)
+   ======================================== */
+.star-border-container {
+    display: inline-block;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.star-border-container .border-gradient-bottom {
+    position: absolute;
+    width: 300%;
+    height: 50%;
+    opacity: 0.7;
+    bottom: -12px;
+    right: -250%;
+    border-radius: 50%;
+    animation: star-movement-bottom linear infinite alternate;
+    z-index: 0;
+}
+
+.star-border-container .border-gradient-top {
+    position: absolute;
+    opacity: 0.7;
+    width: 300%;
+    height: 50%;
+    top: -12px;
+    left: -250%;
+    border-radius: 50%;
+    animation: star-movement-top linear infinite alternate;
+    z-index: 0;
+}
+
+.star-border-container .inner-content {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(6, 0, 16, 0.95);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    padding: 16px 32px;
+    border-radius: 20px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+    transition: var(--transition-base);
+}
+
+.star-border-container:hover .inner-content {
+    background: rgba(6, 0, 16, 0.8);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.star-border-container .inner-content svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Star Border Color Variants */
+.star-border-cyan .border-gradient-bottom,
+.star-border-cyan .border-gradient-top {
+    background: radial-gradient(circle, #00d4ff, transparent 10%);
+}
+
+.star-border-teal .border-gradient-bottom,
+.star-border-teal .border-gradient-top {
+    background: radial-gradient(circle, #00ffc8, transparent 10%);
+}
+
+.star-border-purple .border-gradient-bottom,
+.star-border-purple .border-gradient-top {
+    background: radial-gradient(circle, #8b5cf6, transparent 10%);
+}
+
+.star-border-magenta .border-gradient-bottom,
+.star-border-magenta .border-gradient-top {
+    background: radial-gradient(circle, #ff49db, transparent 10%);
+}
+
+.star-border-orange .border-gradient-bottom,
+.star-border-orange .border-gradient-top {
+    background: radial-gradient(circle, #ff6b35, transparent 10%);
+}
+
+.star-border-white .border-gradient-bottom,
+.star-border-white .border-gradient-top {
+    background: radial-gradient(circle, white, transparent 10%);
+}
+
+@keyframes star-movement-bottom {
+    0% {
+        transform: translate(0%, 0%);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100%, 0%);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   Shiny Text Effect (ReactBits.dev)
+   ======================================== */
+.shiny-text {
+    display: inline-block;
+    background: linear-gradient(120deg,
+            rgba(255, 255, 255, 0.5) 0%,
+            rgba(255, 255, 255, 0.5) 35%,
+            #ffffff 50%,
+            rgba(255, 255, 255, 0.5) 65%,
+            rgba(255, 255, 255, 0.5) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shiny-text-animation 3s linear infinite;
+}
+
+.shiny-text-gradient {
+    display: inline-block;
+    background: linear-gradient(120deg,
+            var(--accent-blue) 0%,
+            var(--accent-blue) 35%,
+            #ffffff 50%,
+            var(--accent-teal) 65%,
+            var(--accent-teal) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shiny-text-animation 4s linear infinite;
+}
+
+@keyframes shiny-text-animation {
+    0% {
+        background-position: 150% center;
+    }
+
+    100% {
+        background-position: -50% center;
+    }
+}
+
+/* ========================================
+   Split Text / Letter Reveal Effect
+   ======================================== */
+.split-text {
+    display: inline-block;
+    overflow: hidden;
+}
+
+.split-text .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%) scaleY(2) scaleX(0.7);
+    animation: split-text-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.split-text .char:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.split-text .char:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.split-text .char:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.split-text .char:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.split-text .char:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.split-text .char:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.split-text .char:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.split-text .char:nth-child(8) {
+    animation-delay: 0.4s;
+}
+
+.split-text .char:nth-child(9) {
+    animation-delay: 0.45s;
+}
+
+.split-text .char:nth-child(10) {
+    animation-delay: 0.5s;
+}
+
+.split-text .char:nth-child(11) {
+    animation-delay: 0.55s;
+}
+
+.split-text .char:nth-child(12) {
+    animation-delay: 0.6s;
+}
+
+.split-text .char:nth-child(13) {
+    animation-delay: 0.65s;
+}
+
+.split-text .char:nth-child(14) {
+    animation-delay: 0.7s;
+}
+
+.split-text .char:nth-child(15) {
+    animation-delay: 0.75s;
+}
+
+.split-text .char:nth-child(16) {
+    animation-delay: 0.8s;
+}
+
+.split-text .char:nth-child(17) {
+    animation-delay: 0.85s;
+}
+
+.split-text .char:nth-child(18) {
+    animation-delay: 0.9s;
+}
+
+.split-text .char:nth-child(19) {
+    animation-delay: 0.95s;
+}
+
+.split-text .char:nth-child(20) {
+    animation-delay: 1s;
+}
+
+.split-text .char:nth-child(n+21) {
+    animation-delay: 1.05s;
+}
+
+@keyframes split-text-reveal {
+    0% {
+        opacity: 0;
+        transform: translateY(100%) scaleY(2) scaleX(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1) scaleX(1);
+    }
+}
+
+/* ========================================
+   Scroll Float Effect (ReactBits.dev)
+   ======================================== */
+.scroll-float {
+    overflow: hidden;
+}
+
+.scroll-float-text {
+    display: inline-block;
+    font-weight: 800;
+}
+
+.scroll-float .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(120%) scaleY(2.3) scaleX(0.7);
+    transform-origin: 50% 0%;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-float.animate .char {
+    opacity: 1;
+    transform: translateY(0) scaleY(1) scaleX(1);
+}
+
+/* Staggered delays for scroll float */
+.scroll-float .char:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.scroll-float .char:nth-child(2) {
+    transition-delay: 0.03s;
+}
+
+.scroll-float .char:nth-child(3) {
+    transition-delay: 0.06s;
+}
+
+.scroll-float .char:nth-child(4) {
+    transition-delay: 0.09s;
+}
+
+.scroll-float .char:nth-child(5) {
+    transition-delay: 0.12s;
+}
+
+.scroll-float .char:nth-child(6) {
+    transition-delay: 0.15s;
+}
+
+.scroll-float .char:nth-child(7) {
+    transition-delay: 0.18s;
+}
+
+.scroll-float .char:nth-child(8) {
+    transition-delay: 0.21s;
+}
+
+.scroll-float .char:nth-child(9) {
+    transition-delay: 0.24s;
+}
+
+.scroll-float .char:nth-child(10) {
+    transition-delay: 0.27s;
+}
+
+.scroll-float .char:nth-child(11) {
+    transition-delay: 0.3s;
+}
+
+.scroll-float .char:nth-child(12) {
+    transition-delay: 0.33s;
+}
+
+.scroll-float .char:nth-child(13) {
+    transition-delay: 0.36s;
+}
+
+.scroll-float .char:nth-child(14) {
+    transition-delay: 0.39s;
+}
+
+.scroll-float .char:nth-child(15) {
+    transition-delay: 0.42s;
+}
+
+.scroll-float .char:nth-child(16) {
+    transition-delay: 0.45s;
+}
+
+.scroll-float .char:nth-child(17) {
+    transition-delay: 0.48s;
+}
+
+.scroll-float .char:nth-child(18) {
+    transition-delay: 0.51s;
+}
+
+.scroll-float .char:nth-child(19) {
+    transition-delay: 0.54s;
+}
+
+.scroll-float .char:nth-child(20) {
+    transition-delay: 0.57s;
+}
+
+.scroll-float .char:nth-child(n+21) {
+    transition-delay: 0.6s;
+}
+
+/* ========================================
+   Glitch Text Effect (Bonus!)
+   ======================================== */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--accent-pink);
+    clip-path: inset(0 0 50% 0);
+    animation: glitch-anim-1 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: 2px 0 var(--accent-blue);
+    clip-path: inset(50% 0 0 0);
+    animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+
+    0%,
+    100% {
+        clip-path: inset(0 0 90% 0);
+    }
+
+    20% {
+        clip-path: inset(80% 0 10% 0);
+    }
+
+    40% {
+        clip-path: inset(20% 0 60% 0);
+    }
+
+    60% {
+        clip-path: inset(50% 0 30% 0);
+    }
+
+    80% {
+        clip-path: inset(70% 0 20% 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+
+    0%,
+    100% {
+        clip-path: inset(90% 0 0 0);
+    }
+
+    20% {
+        clip-path: inset(10% 0 80% 0);
+    }
+
+    40% {
+        clip-path: inset(60% 0 20% 0);
+    }
+
+    60% {
+        clip-path: inset(30% 0 50% 0);
+    }
+
+    80% {
+        clip-path: inset(20% 0 70% 0);
+    }
 }
 
 .hero-stats {
@@ -501,8 +980,15 @@ img {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 .card-icon {
@@ -556,7 +1042,7 @@ img {
     background: linear-gradient(135deg, #1a1a2e, #16162a);
     border-radius: 40px;
     padding: 10px;
-    box-shadow: 
+    box-shadow:
         0 50px 100px rgba(0, 0, 0, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -657,12 +1143,22 @@ img {
     animation: fadeInUp 0.8s ease forwards;
 }
 
-.delay-1 { animation-delay: 0.2s; }
-.delay-2 { animation-delay: 0.4s; }
-.delay-3 { animation-delay: 0.6s; }
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+.delay-3 {
+    animation-delay: 0.6s;
+}
 
 @keyframes fadeIn {
-    to { opacity: 1; }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes fadeInUp {
@@ -677,6 +1173,7 @@ img {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1048,24 +1545,24 @@ img {
     border-color: rgba(239, 68, 68, 0.3);
 }
 
-.urgency-option input:checked + .urgency-badge {
+.urgency-option input:checked+.urgency-badge {
     transform: scale(1.05);
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
-.urgency-option input:checked + .urgency-badge.low {
+.urgency-option input:checked+.urgency-badge.low {
     background: rgba(16, 185, 129, 0.3);
 }
 
-.urgency-option input:checked + .urgency-badge.medium {
+.urgency-option input:checked+.urgency-badge.medium {
     background: rgba(0, 212, 255, 0.3);
 }
 
-.urgency-option input:checked + .urgency-badge.high {
+.urgency-option input:checked+.urgency-badge.high {
     background: rgba(245, 158, 11, 0.3);
 }
 
-.urgency-option input:checked + .urgency-badge.critical {
+.urgency-option input:checked+.urgency-badge.critical {
     background: rgba(239, 68, 68, 0.3);
 }
 
@@ -1093,7 +1590,7 @@ img {
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: 
+    background-image:
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 30px 30px;
@@ -1108,8 +1605,15 @@ img {
 }
 
 @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .map-hint {
@@ -1604,8 +2108,11 @@ img {
 
 .process-step {
     flex: 1;
-    max-width: 250px;
+    min-width: 250px;
+    max-width: 300px;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 .step-visual {
@@ -1660,10 +2167,13 @@ img {
 }
 
 .process-connector {
-    width: 100px;
+    flex: 0 0 80px;
     display: flex;
     align-items: center;
-    padding-top: 80px;
+    justify-content: center;
+    margin-top: 110px;
+    /* Aligned with icon center */
+    padding: 0 10px;
 }
 
 .process-connector svg {
@@ -1834,8 +2344,33 @@ img {
 }
 
 /* ========================================
-   Footer
+   Page Profile / Header
    ======================================== */
+.page-header {
+    padding: 120px 0 60px;
+    background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+    text-align: center;
+}
+
+.page-header .section-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.page-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin: 0;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+}
+
 .footer {
     background: rgba(0, 0, 0, 0.3);
     border-top: 1px solid var(--glass-border);
@@ -1948,35 +2483,35 @@ img {
         text-align: center;
         gap: var(--spacing-2xl);
     }
-    
+
     .hero-content {
         max-width: 100%;
     }
-    
+
     .hero-subtitle {
         max-width: 100%;
     }
-    
+
     .hero-cta {
         justify-content: center;
     }
-    
+
     .hero-stats {
         justify-content: center;
     }
-    
+
     .report-container {
         grid-template-columns: 1fr;
     }
-    
+
     .report-sidebar {
         flex-direction: row;
     }
-    
+
     .sidebar-card {
         flex: 1;
     }
-    
+
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1986,30 +2521,30 @@ img {
     .nav-links {
         display: none;
     }
-    
+
     .nav-cta {
         display: none;
     }
-    
+
     .mobile-menu-btn {
         display: flex;
     }
-    
+
     .process-timeline {
         flex-direction: column;
         align-items: center;
     }
-    
+
     .process-connector {
         transform: rotate(90deg);
         padding-top: 0;
         margin: var(--spacing-md) 0;
     }
-    
+
     .footer-main {
         flex-direction: column;
     }
-    
+
     .footer-brand {
         max-width: 100%;
     }
@@ -2019,53 +2554,53 @@ img {
     html {
         font-size: 14px;
     }
-    
+
     .section-container {
         padding: var(--spacing-2xl) var(--spacing-md);
     }
-    
+
     .hero {
         padding: 100px var(--spacing-md) var(--spacing-2xl);
     }
-    
+
     .hero-visual {
         display: none;
     }
-    
+
     .hero-stats {
         flex-direction: column;
         gap: var(--spacing-md);
     }
-    
+
     .stat-divider {
         display: none;
     }
-    
+
     .categories-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .category-select {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .form-row {
         grid-template-columns: 1fr;
     }
-    
+
     .report-sidebar {
         flex-direction: column;
     }
-    
+
     .stats-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .footer-links {
         flex-wrap: wrap;
         gap: var(--spacing-xl);
     }
-    
+
     .footer-bottom {
         flex-direction: column;
         gap: var(--spacing-md);
@@ -2077,16 +2612,16 @@ img {
     .category-select {
         grid-template-columns: 1fr;
     }
-    
+
     .urgency-select {
         flex-direction: column;
         align-items: flex-start;
     }
-    
+
     .modal-actions {
         flex-direction: column;
     }
-    
+
     .form-buttons {
         flex-direction: column;
     }
@@ -2118,4 +2653,244 @@ img {
 ::selection {
     background: rgba(0, 212, 255, 0.3);
     color: var(--text-primary);
+}
+
+/* ========================================
+   Magic Bento Effect (ReactBits.dev)
+   ======================================== */
+.magic-bento-grid {
+    display: grid;
+    gap: 1rem;
+    padding: 0.75rem;
+    max-width: 100%;
+}
+
+.magic-bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 200px;
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    background: rgba(6, 0, 16, 0.95);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    --glow-radius: 300px;
+    --glow-color: 0, 212, 255;
+}
+
+.magic-bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(var(--glow-color), 0.15);
+}
+
+.magic-bento-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.magic-bento-card__label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.magic-bento-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.magic-bento-card__icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+.magic-bento-card__icon.green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+}
+
+.magic-bento-card__icon.orange {
+    background: rgba(255, 107, 53, 0.15);
+    color: #ff6b35;
+}
+
+.magic-bento-card__icon.blue {
+    background: rgba(0, 212, 255, 0.15);
+    color: #00d4ff;
+}
+
+.magic-bento-card__icon.yellow {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.magic-bento-card__icon.red {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.magic-bento-card__icon.purple {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8b5cf6;
+}
+
+.magic-bento-card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.magic-bento-card__title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+    color: var(--text-primary);
+}
+
+.magic-bento-card__description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.magic-bento-card__stats {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Border glow effect */
+.magic-bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 4px;
+    background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+            rgba(var(--glow-color), calc(var(--glow-intensity) * 0.8)) 0%,
+            rgba(var(--glow-color), calc(var(--glow-intensity) * 0.4)) 30%,
+            transparent 60%);
+    border-radius: inherit;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+/* Particle container styles */
+.magic-bento-card .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Global spotlight element (added via JS) */
+.magic-spotlight {
+    position: fixed;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+            rgba(0, 212, 255, 0.12) 0%,
+            rgba(0, 212, 255, 0.06) 15%,
+            rgba(0, 212, 255, 0.03) 25%,
+            rgba(0, 212, 255, 0.01) 40%,
+            transparent 60%);
+    z-index: 100;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    transition: opacity 0.3s ease;
+}
+
+/* Click ripple effect */
+.magic-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: magic-ripple-expand 0.6s ease-out forwards;
+}
+
+@keyframes magic-ripple-expand {
+    0% {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Categories grid - Bento layout */
+.categories-grid.magic-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+    .magic-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .categories-grid.magic-bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Bento grid layout - larger cards for variety */
+    .categories-grid.magic-bento-grid .magic-bento-card:nth-child(3) {
+        grid-column: span 2;
+    }
+
+    .categories-grid.magic-bento-grid .magic-bento-card:nth-child(4) {
+        grid-column: 1 / span 2;
+    }
+}
+
+@media (max-width: 599px) {
+    .magic-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .magic-bento-card {
+        min-height: 160px;
+    }
 }
